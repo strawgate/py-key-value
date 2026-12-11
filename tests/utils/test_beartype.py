@@ -29,7 +29,8 @@ def run_put_with_int_key(disable_beartype: str | None) -> list[str]:
     env = {k: v for k, v in os.environ.items() if k != "PY_KEY_VALUE_DISABLE_BEARTYPE"}
     if disable_beartype is not None:
         env["PY_KEY_VALUE_DISABLE_BEARTYPE"] = disable_beartype
-    result = subprocess.run([sys.executable, "-c", PUT_WITH_INT_KEY], env=env, capture_output=True, text=True, check=True)  # noqa: S603
+    result = subprocess.run([sys.executable, "-c", PUT_WITH_INT_KEY], env=env, capture_output=True, text=True, check=False)  # noqa: S603
+    assert result.returncode == 0, result.stderr
     return result.stdout.split()
 
 
